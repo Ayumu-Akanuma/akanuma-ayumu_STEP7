@@ -1,18 +1,9 @@
-設問１
+設問１-訂正しました
 SELECT
-  users.name AS user_name,
-  users.age,
-  users.gender,
-  orders.order_date,
-  products.product_name,
-  products.price,
-  order_items.quantity,
-  (products.price * order_items.quantity) AS total_price
-FROM order_items
-JOIN orders ON order_items.order_id = orders.id
-JOIN users ON orders.user_id = users.id
-JOIN products ON order_items.product_id = products.id
-ORDER BY orders.order_date;
+  name AS user_name,
+  age,
+  gender
+FROM users;
 設問２
 SELECT *
 FROM users
@@ -157,9 +148,9 @@ FROM users
 JOIN orders ON users.id = orders.user_id
 GROUP BY users.id, users.name
 ORDER BY latest_order_date DESC;
-設問２１
+設問２１-訂正しました
 INSERT INTO users (id, name, age, gender, created_at)
-VALUES (6, '中村愛', 25, '女性', '2025-06-01');
+VALUES (6, '中村愛', 25, 'female', '2025-06-01');
 設問２２
 INSERT INTO products (id, product_name, price)
 VALUES (6, 'エアコン', 60000);
@@ -170,16 +161,16 @@ VALUES (10, 1, '2025-06-10');
 INSERT INTO order_items (order_id, product_id, quantity)
 VALUES (10, 6, 1);
 設問２５
-UPDATE users
+UPDATE users訂正しました
 SET age = 24
 WHERE name = '田中美咲' AND age = 23;
 設問２６
 UPDATE products
 SET price = price * 1.10;
-設問２７
+設問２７-
 UPDATE orders
 SET order_date = '2024-05-01'
-WHERE order_date < '2024-05-01';
+WHERE order_date <= '2024-05-01';
 設問２８
 DELETE FROM users
 WHERE name = '高橋健一';
